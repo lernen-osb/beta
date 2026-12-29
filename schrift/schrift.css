@@ -1,0 +1,4 @@
+/* Schriften liegen im Ordner. Es wird nichts aus dem Internet geladen. */
+@font-face{font-family:"Pixelify Sans";src:url(pixelify-sans.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Lernwelt Text";src:url(inter-600.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Lernwelt Text";src:url(inter-800.woff) format("woff");font-weight:800 900;font-display:swap}

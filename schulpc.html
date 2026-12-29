@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schulrechner</title>
+<link href="schrift/schrift.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a2140;--par:#f6edd4;--gold:#ffcf4a;--px:"LW Zahlen","Pixelify Sans","Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:#1a1626;color:var(--ink);font:600 17px/1.4 "Lernwelt Text",system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:700 18px var(--px);color:var(--ink);cursor:pointer}:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#mon{position:absolute;inset:0;border:10px solid #3a3648;border-bottom-width:14px;box-shadow:inset 0 0 0 4px #14101e;display:flex;flex-direction:column}
+#flaeche{position:relative;flex:1;overflow:auto;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-content:flex-start;justify-content:space-between}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#sym{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px;flex:1 1 300px}
+#sym button{width:176px;padding:12px 8px;background:transparent;border:4px solid transparent;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px 1px 0 var(--ink),1px -1px 0 var(--ink);line-height:1.15;position:relative}
+#sym button:hover,#sym button:focus{background:#1c356099;border-color:#8cc4ff;outline:0}#sym canvas{display:block;width:96px;height:96px;margin:0 auto 8px;image-rendering:pixelated}
+#sym i{position:absolute;right:30px;top:70px;width:36px;height:36px;display:grid;place-items:center;background:#35a052;border:4px solid var(--ink);color:#fff;font:700 20px/1 "Lernwelt Text",sans-serif;text-shadow:none}
+#zet{position:relative;flex:0 1 330px;background:var(--par);border:4px solid var(--ink);box-shadow:6px 6px 0 #0004}#zet h2{margin:0;background:#2f68cc;color:#fff;font:700 19px/1.2 var(--px);padding:8px 14px;border-bottom:4px solid var(--ink)}
+#zet p{margin:12px 14px 6px}#zet ul{list-style:none;margin:0;padding:0 14px 14px}#zet li{display:flex;gap:10px;align-items:center;padding:4px 0}#zet li b{flex:0 0 26px;height:26px;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;font:800 17px/1 "Lernwelt Text",sans-serif;color:#fff}#zet li.ok b{background:#35a052}
+#leiste{display:flex;align-items:center;gap:10px;background:#d8d2c4;border-top:4px solid #fff;padding:6px 10px;box-shadow:0 -4px 0 var(--ink)}
+#leiste button{min-height:48px;padding:4px 18px;background:#f6edd4;border:4px solid var(--ink)}#leiste button:hover{background:var(--gold)}#uhr{margin-left:auto;font:700 20px var(--px)}#pn{font:700 19px var(--px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#prog{position:relative;flex:1;background:#fff;display:flex}#prog iframe{flex:1;width:100%;border:0}#start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#1c3560;color:#fff;font:700 24px var(--px)}#start canvas{width:128px;height:128px;image-rendering:pixelated}
+</style>
+<div id="mon">
+<div id="flaeche"><canvas id="bg" width="320" height="180" aria-hidden="true"></canvas><ul id="sym" aria-label="Lernprogramme"></ul><section id="zet" aria-live="polite"></section></div>
+<div id="prog" hidden><div id="start" role="status"></div></div>
+<div id="leiste"><button id="desk" hidden>Zum Desktop</button><button id="auf">Aufstehen</button><span id="pn"></span><span id="uhr"></span></div>
+</div>
+<script src="grafik.js"></script><script src="schulpc.js"></script></body></html>
